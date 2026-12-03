@@ -41,30 +41,30 @@
 
 :root {
   --radius: 0.375rem;
-  --background: oklch(0.12 0.02 295);
-  --foreground: oklch(0.97 0.01 300);
-  --card: oklch(0.17 0.03 295);
-  --card-foreground: oklch(0.97 0.01 300);
-  --popover: oklch(0.17 0.03 295);
-  --popover-foreground: oklch(0.97 0.01 300);
-  --primary: oklch(0.62 0.24 300);
-  --primary-glow: oklch(0.7 0.21 325);
-  --primary-shine: oklch(0.86 0.12 320);
+  --background: oklch(0.12 0.02 255);
+  --foreground: oklch(0.97 0.01 245);
+  --card: oklch(0.17 0.03 255);
+  --card-foreground: oklch(0.97 0.01 245);
+  --popover: oklch(0.17 0.03 255);
+  --popover-foreground: oklch(0.97 0.01 245);
+  --primary: oklch(0.68 0.2 245);
+  --primary-glow: oklch(0.76 0.17 220);
+  --primary-shine: oklch(0.9 0.08 210);
   --primary-foreground: oklch(0.98 0.005 80);
-  --secondary: oklch(0.22 0.035 295);
-  --secondary-foreground: oklch(0.97 0.01 300);
-  --muted: oklch(0.21 0.035 295);
-  --muted-foreground: oklch(0.7 0.03 300);
-  --accent: oklch(0.62 0.24 300);
+  --secondary: oklch(0.22 0.035 255);
+  --secondary-foreground: oklch(0.97 0.01 245);
+  --muted: oklch(0.21 0.035 255);
+  --muted-foreground: oklch(0.7 0.03 245);
+  --accent: oklch(0.68 0.2 245);
   --accent-foreground: oklch(0.98 0.005 80);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.98 0.005 80);
-  --border: oklch(0.97 0.01 300 / 12%);
-  --input: oklch(0.97 0.01 300 / 15%);
-  --ring: oklch(0.62 0.24 300);
+  --border: oklch(0.97 0.01 245 / 12%);
+  --input: oklch(0.97 0.01 245 / 15%);
+  --ring: oklch(0.68 0.2 245);
 
   --gradient-fade: linear-gradient(180deg, transparent 0%, color-mix(in oklab, var(--background) 55%, transparent) 55%, var(--background) 100%);
-  --gradient-red: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-blue: linear-gradient(135deg, var(--primary), var(--primary-glow));
   --shadow-glow: 0 18px 50px -12px color-mix(in oklab, var(--primary) 65%, transparent);
 }
 
@@ -94,8 +94,8 @@
   background-image: var(--gradient-fade);
 }
 
-@utility bg-red-gradient {
-  background-image: var(--gradient-red);
+@utility bg-blue-gradient {
+  background-image: var(--gradient-blue);
 }
 
 @utility shadow-glow {
@@ -119,7 +119,7 @@
   }
 }
 
-/* Luz de palco roxa vindo do topo */
+/* Luz azul suave vindo do topo */
 @utility bg-spotlight {
   background-image: radial-gradient(ellipse 90% 60% at 50% 0%, color-mix(in oklab, var(--primary-glow) 24%, transparent), transparent 70%);
 }

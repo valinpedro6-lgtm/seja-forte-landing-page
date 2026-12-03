@@ -80,7 +80,7 @@ function Index() {
         </div>
       </section>
 
-      <div className="bg-red-gradient overflow-hidden py-3 text-primary-foreground">
+      <div className="bg-blue-gradient overflow-hidden py-3 text-primary-foreground">
         <div className="animate-marquee flex w-max gap-8 whitespace-nowrap">
           {[...MARQUEE, ...MARQUEE, ...MARQUEE, ...MARQUEE].map((word, index) => (
             <span key={index} className="font-display flex items-center gap-8 text-2xl">
