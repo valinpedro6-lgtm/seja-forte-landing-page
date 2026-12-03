@@ -40,7 +40,7 @@
 }
 
 :root {
-  --radius: 0.375rem;
+  --radius: 0.75rem;
   --background: oklch(0.12 0.02 255);
   --foreground: oklch(0.97 0.01 245);
   --card: oklch(0.17 0.03 255);
@@ -63,9 +63,14 @@
   --input: oklch(0.97 0.01 245 / 15%);
   --ring: oklch(0.68 0.2 245);
 
-  --gradient-fade: linear-gradient(180deg, transparent 0%, color-mix(in oklab, var(--background) 55%, transparent) 55%, var(--background) 100%);
+  --gradient-fade: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in oklab, var(--background) 55%, transparent) 55%,
+    var(--background) 100%
+  );
   --gradient-blue: linear-gradient(135deg, var(--primary), var(--primary-glow));
-  --shadow-glow: 0 18px 50px -12px color-mix(in oklab, var(--primary) 65%, transparent);
+  --shadow-glow: 0 24px 70px -30px color-mix(in oklab, var(--primary) 48%, transparent);
 }
 
 @layer base {
@@ -74,6 +79,32 @@
   }
   html {
     scroll-behavior: smooth;
+  }
+  .hero-backdrop {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in oklab, var(--foreground) 3%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--foreground) 3%, transparent) 1px,
+        transparent 1px
+      ),
+      radial-gradient(
+        ellipse 75% 52% at 50% 0%,
+        color-mix(in oklab, var(--primary-glow) 25%, transparent),
+        transparent 72%
+      );
+    background-size:
+      72px 72px,
+      72px 72px,
+      100% 100%;
+    mask-image: linear-gradient(to bottom, black 0%, black 50%, transparent 100%);
   }
   body {
     background-color: var(--color-background);
@@ -121,12 +152,21 @@
 
 /* Luz azul suave vindo do topo */
 @utility bg-spotlight {
-  background-image: radial-gradient(ellipse 90% 60% at 50% 0%, color-mix(in oklab, var(--primary-glow) 24%, transparent), transparent 70%);
+  background-image: radial-gradient(
+    ellipse 90% 60% at 50% 0%,
+    color-mix(in oklab, var(--primary-glow) 24%, transparent),
+    transparent 70%
+  );
 }
 
 /* Texto com brilho metálico animado */
 @utility text-shine {
-  background-image: linear-gradient(110deg, var(--primary) 25%, var(--primary-shine) 45%, var(--primary) 65%);
+  background-image: linear-gradient(
+    110deg,
+    var(--primary) 25%,
+    var(--primary-shine) 45%,
+    var(--primary) 65%
+  );
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -160,33 +200,60 @@
 }
 
 @keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes rise {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 60%, transparent); }
-  100% { box-shadow: 0 0 0 18px transparent; }
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 60%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 18px transparent;
+  }
 }
 
 @keyframes kenburns {
-  from { transform: scale(1); }
-  to { transform: scale(1.12); }
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12);
+  }
 }
 
 @keyframes shine {
-  from { background-position: 200% 0; }
-  to { background-position: -200% 0; }
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
 }
 
 @keyframes float-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
 @utility animate-marquee {
