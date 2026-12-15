@@ -71,16 +71,18 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Landing Page Teste — sua marca" },
-      { name: "description", content: "Uma landing page pronta para apresentar sua oferta com clareza e impacto." },
-      { name: "author", content: "@000000" },
-      { property: "og:site_name", content: "Landing Page Teste" },
+      { title: "Seja Forte — força pra seguir em movimento" },
+      {
+        name: "description",
+        content: "Coragem, constância e movimento para o que vem pela frente.",
+      },
+      { name: "author", content: "Seja Forte" },
+      { property: "og:site_name", content: "Seja Forte" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

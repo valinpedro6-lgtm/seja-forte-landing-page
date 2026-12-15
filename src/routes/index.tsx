@@ -1,18 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Dumbbell, Lock, MessagesSquare, PlayCircle, Salad, Zap } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { OFFER } from "@/lib/offer";
+import { ArrowDown, ArrowRight, ArrowUpRight, MoveUpRight } from "lucide-react";
+import { useEffect, useRef } from "react";
+import * as THREE from "three";
 import { Reveal } from "@/components/reveal";
 
-const TITLE = "Landing Page Teste — transforme interesse em ação";
+const TITLE = "Seja Forte — força pra seguir em movimento";
 const DESCRIPTION =
-  "Uma landing page pronta para apresentar seu produto, serviço ou comunidade com clareza e impacto.";
+  "Uma ideia simples, uma escolha de cada vez. Conheça Seja Forte: coragem, constância e movimento para o que vem pela frente.";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -30,278 +24,391 @@ export const Route = createFileRoute("/")({
   }),
 });
 
-const BENEFITS = [
-  {
-    icon: Dumbbell,
-    title: "Conteúdo completo",
-    text: "Apresente sua solução de forma simples, direta e fácil de entender.",
-  },
-  {
-    icon: Salad,
-    title: "Experiência organizada",
-    text: "Conduza visitantes por uma jornada clara, sem excesso de informação.",
-  },
-  {
-    icon: PlayCircle,
-    title: "Demonstração prática",
-    text: "Mostre o valor do que você oferece e ajude o público a tomar uma decisão.",
-  },
-  {
-    icon: MessagesSquare,
-    title: "Relacionamento próximo",
-    text: "Crie conexão com sua audiência e incentive o próximo passo.",
-  },
-];
+function HeroSculpture() {
+  const mountRef = useRef<HTMLDivElement>(null);
 
-const FAQ = [
-  {
-    q: "Para quem é esta página?",
-    a: "Para quem quer apresentar um produto, serviço, comunidade ou oferta de maneira profissional.",
-  },
-  {
-    q: "Posso trocar os textos?",
-    a: "Sim. Todos os textos foram organizados para você adaptar à sua marca e ao seu público.",
-  },
-  {
-    q: "Posso adicionar minhas imagens?",
-    a: "Sim. A estrutura está pronta para receber as imagens e os conteúdos da sua oferta.",
-  },
-  {
-    q: "Como começo?",
-    a: "Personalize a identidade visual, os textos e o botão de ação para publicar sua própria oferta.",
-  },
-];
+  useEffect(() => {
+    const host = mountRef.current;
+    if (!host) return;
 
-const MARQUEE = ["Clareza", "Conexão", "Resultado", "Estratégia", "Ação", "Sua marca"];
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      host.classList.add("scene-fallback");
+      return;
+    }
 
-function ActionButton({ label = "Quero começar" }: { label?: string }) {
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+    camera.position.set(0, 0, 7.8);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
+    renderer.setSize(host.clientWidth, host.clientHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.22;
+    renderer.domElement.setAttribute("aria-hidden", "true");
+    host.appendChild(renderer.domElement);
+
+    const sculpture = new THREE.Group();
+    scene.add(sculpture);
+    const knot = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(1.02, 0.235, 220, 28, 2, 5),
+      new THREE.MeshPhysicalMaterial({
+        color: "#73d9ff",
+        metalness: 0.78,
+        roughness: 0.18,
+        clearcoat: 1,
+        clearcoatRoughness: 0.12,
+        emissive: "#0b78bb",
+        emissiveIntensity: 0.25,
+      }),
+    );
+    knot.rotation.set(0.3, 0.15, -0.24);
+    sculpture.add(knot);
+
+    const orbitA = new THREE.Mesh(
+      new THREE.TorusGeometry(1.74, 0.018, 10, 180),
+      new THREE.MeshPhysicalMaterial({
+        color: "#d7f5ff",
+        metalness: 0.86,
+        roughness: 0.24,
+        clearcoat: 0.8,
+      }),
+    );
+    orbitA.rotation.set(1.08, 0.16, 0.34);
+    sculpture.add(orbitA);
+    const orbitB = new THREE.Mesh(
+      new THREE.TorusGeometry(1.96, 0.012, 8, 180),
+      new THREE.MeshStandardMaterial({ color: "#55bdff", metalness: 0.72, roughness: 0.32 }),
+    );
+    orbitB.rotation.set(0.2, 1.07, -0.2);
+    sculpture.add(orbitB);
+    const core = new THREE.Mesh(
+      new THREE.SphereGeometry(0.27, 40, 40),
+      new THREE.MeshPhysicalMaterial({
+        color: "#effbff",
+        emissive: "#168fff",
+        emissiveIntensity: 1.35,
+        roughness: 0.12,
+        metalness: 0.22,
+      }),
+    );
+    sculpture.add(core);
+
+    const starsGeometry = new THREE.BufferGeometry();
+    const starPositions = new Float32Array(210 * 3);
+    for (let i = 0; i < 210; i++) {
+      const radius = 2.25 + Math.random() * 2.8;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      starPositions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+      starPositions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+      starPositions[i * 3 + 2] = radius * Math.cos(phi);
+    }
+    starsGeometry.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
+    const stars = new THREE.Points(
+      starsGeometry,
+      new THREE.PointsMaterial({ color: "#b8eaff", size: 0.018, transparent: true, opacity: 0.64 }),
+    );
+    scene.add(stars);
+
+    scene.add(new THREE.AmbientLight("#d9f5ff", 1.35));
+    const key = new THREE.PointLight("#8fdcff", 88, 16);
+    key.position.set(-3.3, 3.2, 4.4);
+    scene.add(key);
+    const blue = new THREE.PointLight("#147dff", 115, 14);
+    blue.position.set(3.6, -2.5, 2.1);
+    scene.add(blue);
+    const rim = new THREE.PointLight("#d3f5ff", 48, 12);
+    rim.position.set(0.5, 3.8, -3.2);
+    scene.add(rim);
+
+    let frame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let inView = true;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const resize = () => {
+      const width = host.clientWidth || 1;
+      const height = host.clientHeight || 1;
+      camera.aspect = width / height;
+      camera.position.z = width < 600 ? 9.2 : width < 900 ? 8.5 : 7.8;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
+    };
+    const pointerMove = (event: PointerEvent) => {
+      const rect = host.getBoundingClientRect();
+      targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 0.64;
+      targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 0.42;
+    };
+    const pointerLeave = () => {
+      targetX = 0;
+      targetY = 0;
+    };
+    const observer = new ResizeObserver(resize);
+    observer.observe(host);
+    const visibility = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView && !reducedMotion) draw();
+    });
+    visibility.observe(host);
+    host.addEventListener("pointermove", pointerMove);
+    host.addEventListener("pointerleave", pointerLeave);
+
+    const draw = () => {
+      if (!inView && !reducedMotion) return;
+      pointerX += (targetX - pointerX) * 0.035;
+      pointerY += (targetY - pointerY) * 0.035;
+      if (!reducedMotion) {
+        sculpture.rotation.y += 0.0035 + pointerX * 0.012;
+        sculpture.rotation.x = Math.sin(performance.now() * 0.00022) * 0.055 + pointerY;
+        stars.rotation.y -= 0.00045;
+        core.scale.setScalar(1 + Math.sin(performance.now() * 0.0016) * 0.035);
+      }
+      renderer.render(scene, camera);
+      if (!reducedMotion) frame = window.requestAnimationFrame(draw);
+    };
+    resize();
+    draw();
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      observer.disconnect();
+      visibility.disconnect();
+      host.removeEventListener("pointermove", pointerMove);
+      host.removeEventListener("pointerleave", pointerLeave);
+      scene.traverse((object) => {
+        if (object instanceof THREE.Mesh || object instanceof THREE.Points) {
+          object.geometry.dispose();
+          const materials = Array.isArray(object.material) ? object.material : [object.material];
+          materials.forEach((material) => material.dispose());
+        }
+      });
+      renderer.dispose();
+      renderer.domElement.remove();
+    };
+  }, []);
+
   return (
-    <Button asChild variant="hero" size="xl" className="group w-full sm:w-auto">
-      <a href="#contato">
-        {label}
-        <ArrowRight className="size-5! transition-transform group-hover:translate-x-1" />
-      </a>
-    </Button>
+    <div
+      ref={mountRef}
+      className="hero-sculpture"
+      role="img"
+      aria-label="Escultura abstrata 3D azul em movimento, símbolo de força e transformação"
+    />
   );
 }
 
+const VALUES = [
+  {
+    number: "01",
+    name: "Coragem",
+    line: "Dar o primeiro passo, mesmo sem ter todas as respostas.",
+  },
+  { number: "02", name: "Constância", line: "Seguir em frente também conta nos dias silenciosos." },
+  { number: "03", name: "Movimento", line: "Pequenas escolhas podem mudar a direção de tudo." },
+];
+const WORDS = ["CORAGEM", "PRESENÇA", "CONSTÂNCIA", "MOVIMENTO", "ESCOLHA"];
+
 function Index() {
   return (
-    <main className="overflow-x-hidden pb-20 md:pb-0">
-      <section className="grain relative flex min-h-[88svh] flex-col overflow-hidden md:min-h-[92svh]">
-        <div aria-hidden="true" className="hero-backdrop" />
-        <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 md:px-10 md:py-7">
-          <a
-            href="#topo"
-            className="group flex items-center gap-3"
-            aria-label="Landing Page Teste — início"
-          >
-            <span className="flex size-10 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary transition-colors group-hover:bg-primary/15">
-              <Zap className="size-5" fill="currentColor" />
-            </span>
-            <span className="font-display text-lg tracking-wide md:text-xl">
-              Landing Page Teste
-            </span>
+    <main id="inicio" className="site-shell">
+      <header className="site-header">
+        <a className="brand-lockup" href="#inicio" aria-label="Seja Forte, início">
+          <span className="brand-mark" aria-hidden="true">
+            <span>SF</span>
+          </span>
+          <span className="brand-name">
+            SEJA<span>FORTE</span>
+          </span>
+        </a>
+        <nav className="main-nav" aria-label="Navegação principal">
+          <a href="#essencia">Essência</a>
+          <a href="#valores">O que move</a>
+          <a className="nav-cta" href="#proximo">
+            Vamos conversar <ArrowUpRight size={15} />
           </a>
-          <nav className="flex items-center gap-6">
-            <a
-              href="#beneficios"
-              className="hidden text-sm text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
-            >
-              O que você recebe
-            </a>
-            <a
-              href="#duvidas"
-              className="hidden text-sm text-muted-foreground transition-colors hover:text-foreground md:inline-flex"
-            >
-              Dúvidas
-            </a>
-            <a
-              href="#contato"
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:border-primary/50 hover:text-primary sm:text-sm"
-            >
-              Fale conosco <ArrowRight className="size-4" />
-            </a>
-          </nav>
-        </header>
+        </nav>
+      </header>
 
-        <div
-          id="topo"
-          className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 items-center px-5 py-16 md:px-10 md:py-20"
-        >
-          <div className="max-w-4xl">
-            <p className="animate-rise mb-6 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/8 px-4 py-2 text-[11px] font-semibold tracking-[0.18em] text-primary uppercase backdrop-blur sm:text-xs">
-              <span className="size-1.5 rounded-full bg-primary shadow-[0_0_12px_var(--primary)]" />{" "}
-              Uma nova experiência
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-grid" aria-hidden="true" />
+        <div className="hero-glow hero-glow-one" aria-hidden="true" />
+        <div className="hero-glow hero-glow-two" aria-hidden="true" />
+        <div className="hero-copy">
+          <div className="eyebrow">
+            <span className="eyebrow-dot" /> UM LEMBRETE PRA VOCÊ
+          </div>
+          <h1 id="hero-title">
+            SEJA
+            <br />
+            <span>FORTE</span>
+            <i>.</i>
+          </h1>
+          <div className="hero-bottom">
+            <p>
+              Força não é não sentir.
+              <br />É escolher seguir em movimento.
             </p>
-            <h1
-              className="animate-rise font-display text-[clamp(5rem,17vw,10.5rem)] leading-[0.78] tracking-[-0.04em] md:text-[10rem]"
-              style={{ animationDelay: "0.1s" }}
-            >
-              Sua <span className="text-shine">Marca</span>
-            </h1>
-            <div
-              className="animate-rise mt-8 flex max-w-2xl flex-col gap-7 md:mt-10 md:flex-row md:items-end md:justify-between"
-              style={{ animationDelay: "0.25s" }}
-            >
-              <p className="max-w-lg text-base leading-7 text-muted-foreground sm:text-lg">
-                Uma presença digital forte para apresentar sua oferta e transformar atenção em ação.
-              </p>
-              <div className="flex shrink-0 flex-col gap-4 sm:flex-row sm:items-center">
-                <ActionButton />
-                <span className="flex items-center gap-2 text-xs text-muted-foreground sm:text-sm">
-                  <Lock className="size-4 text-primary/80" /> Simples, seguro e objetivo
-                </span>
-              </div>
-            </div>
+            <a className="primary-button" href="#essencia">
+              Sinta a ideia <ArrowRight size={18} />
+            </a>
+          </div>
+          <div className="hero-index">
+            <span>01 / 03</span>
+            <span>UMA ESCOLHA DE CADA VEZ</span>
           </div>
         </div>
-        <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-5 pb-6 text-[10px] font-medium tracking-[0.18em] text-muted-foreground/70 uppercase md:px-10 md:pb-8">
-          <span>Uma presença feita para crescer</span>
-          <span className="hidden sm:inline">{OFFER.creator}</span>
+        <div className="hero-art">
+          <HeroSculpture />
+          <div className="art-orbit-label art-label-top">
+            <span>01</span> FORÇA EM MOVIMENTO
+          </div>
+          <div className="art-orbit-label art-label-bottom">
+            DESLIZE PARA DESCOBRIR <ArrowDown size={14} />
+          </div>
+          <div className="art-caption">
+            <span className="caption-line" /> FORÇA É UMA ESCOLHA DIÁRIA
+          </div>
+        </div>
+        <div className="hero-side-note" aria-hidden="true">
+          CORAGEM · PRESENÇA · CAMINHO
         </div>
       </section>
 
-      <div className="border-y border-white/10 bg-blue-gradient overflow-hidden py-3.5 text-primary-foreground">
-        <div className="animate-marquee flex w-max gap-8 whitespace-nowrap">
-          {[...MARQUEE, ...MARQUEE, ...MARQUEE, ...MARQUEE].map((word, index) => (
-            <span
-              key={index}
-              className="font-display flex items-center gap-8 text-xl tracking-wide md:text-2xl"
-            >
-              {word} <span className="text-primary-foreground/55">✦</span>
+      <div className="ticker" aria-label="Coragem, presença, constância, movimento e escolha">
+        <div className="ticker-track" aria-hidden="true">
+          {[...WORDS, ...WORDS].map((word, i) => (
+            <span key={`${word}-${i}`}>
+              {word}
+              <b>✳</b>
             </span>
           ))}
         </div>
       </div>
 
-      <section className="mx-auto grid max-w-6xl gap-8 px-5 py-20 md:grid-cols-[1.05fr_0.95fr] md:items-end md:gap-16 md:px-10 md:py-28">
-        <Reveal>
-          <p className="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-primary uppercase">
-            <span className="h-px w-8 bg-primary" /> Sua próxima etapa
-          </p>
-          <h2 className="font-display max-w-2xl text-5xl leading-[0.92] tracking-tight sm:text-6xl md:text-7xl">
-            Chega de comunicar <span className="text-outline">no escuro</span>
-          </h2>
+      <section id="essencia" className="manifesto-section">
+        <Reveal className="manifesto-kicker">
+          <span>01</span> A ESSÊNCIA
         </Reveal>
-        <Reveal className="md:pb-1">
-          <p className="text-lg leading-8 text-muted-foreground">
-            Uma boa oferta merece uma página que explique seu valor, crie confiança e facilite a
-            decisão de quem chegou até você.
-          </p>
-          <p className="mt-4 border-l border-primary/40 pl-4 text-base leading-7 text-foreground/85">
-            Personalize esta estrutura com a sua identidade, a sua mensagem e o próximo passo da sua
-            audiência.
-          </p>
-        </Reveal>
-      </section>
-
-      <section
-        id="beneficios"
-        className="scroll-mt-10 border-y border-border/70 bg-card/55 py-20 md:py-28"
-      >
-        <div className="mx-auto max-w-6xl px-5 md:px-10">
-          <Reveal>
-            <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-primary uppercase">
-              <span className="h-px w-8 bg-primary" /> O que você recebe
-            </p>
-            <div className="mt-4 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <h2 className="font-display text-5xl leading-[0.9] tracking-tight sm:text-6xl md:text-7xl">
-                Tudo em um só lugar
-              </h2>
-              <p className="max-w-sm text-sm leading-6 text-muted-foreground md:text-right">
-                Cada detalhe pensado para deixar sua mensagem mais clara e a próxima ação mais
-                fácil.
-              </p>
-            </div>
-          </Reveal>
-          <Reveal className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-14">
-            {BENEFITS.map((benefit, index) => (
-              <article
-                key={benefit.title}
-                className="group rounded-2xl border border-border/80 bg-background/65 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:bg-card hover:shadow-[0_18px_50px_-32px_var(--primary)] md:p-8"
-              >
-                <div className="flex items-start justify-between">
-                  <span className="flex size-12 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-105">
-                    <benefit.icon className="size-5" strokeWidth={1.8} />
-                  </span>
-                  <span className="font-display text-3xl text-foreground/20 transition-colors group-hover:text-primary/60">
-                    0{index + 1}
-                  </span>
-                </div>
-                <h3 className="font-display mt-7 text-2xl tracking-wide md:text-3xl">
-                  {benefit.title}
-                </h3>
-                <p className="mt-3 max-w-md text-sm leading-6 text-muted-foreground md:text-base">
-                  {benefit.text}
-                </p>
-              </article>
-            ))}
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="contato" className="scroll-mt-8 px-5 py-20 md:px-10 md:py-28">
-        <Reveal className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-primary/25 bg-card px-6 py-14 text-center shadow-glow md:px-12 md:py-20">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-spotlight opacity-80"
-          />
-          <div className="relative z-10 mx-auto max-w-2xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-2 text-xs font-semibold tracking-[0.16em] text-primary uppercase">
-              <Zap className="size-3.5" /> Pronto para começar?
-            </p>
-            <h2 className="font-display mt-6 text-6xl leading-[0.9] tracking-tight sm:text-7xl md:text-8xl">
-              Sua oferta
+        <div className="manifesto-layout">
+          <Reveal className="manifesto-heading">
+            <p className="section-overline">NÃO É SOBRE NUNCA CAIR.</p>
+            <h2>
+              É sobre
+              <br />o que vem
+              <br />
+              <em>depois.</em>
             </h2>
-            <p className="mx-auto mt-5 max-w-md leading-7 text-muted-foreground">
-              Troque este conteúdo pela sua proposta e direcione seus visitantes para o próximo
-              passo.
+          </Reveal>
+          <Reveal className="manifesto-note">
+            <span className="note-star">✳</span>
+            <p>
+              Tem dias de acelerar. Tem dias de respirar. O que importa é lembrar que cada novo
+              passo também é uma forma de força.
             </p>
-            <div className="mt-8 flex justify-center">
-              <ActionButton label="Quero saber mais" />
-            </div>
-            <p className="mt-5 flex items-center justify-center gap-2 text-xs text-muted-foreground">
-              <Lock className="size-3.5 text-primary/80" /> Comunicação clara e profissional
-            </p>
-          </div>
-        </Reveal>
-      </section>
-
-      <section id="duvidas" className="scroll-mt-10 mx-auto max-w-3xl px-5 pb-24 md:px-10">
-        <Reveal>
-          <p className="mb-4 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-primary uppercase">
-            <span className="h-px w-8 bg-primary" /> Respostas rápidas
-          </p>
-          <h2 className="font-display text-5xl tracking-tight sm:text-6xl">Dúvidas</h2>
-          <Accordion type="single" collapsible className="mt-7 border-t border-border/80">
-            {FAQ.map((item) => (
-              <AccordionItem key={item.q} value={item.q} className="border-border/80">
-                <AccordionTrigger className="py-5 text-left text-base font-semibold hover:no-underline sm:text-lg">
-                  {item.q}
-                </AccordionTrigger>
-                <AccordionContent className="max-w-2xl pb-5 text-base leading-7 text-muted-foreground">
-                  {item.a}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </Reveal>
-      </section>
-
-      <footer className="border-t border-border/80 px-5 py-8 md:px-10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
-          <a
-            href="#topo"
-            className="font-display text-xl tracking-wide transition-colors hover:text-primary"
-          >
-            Landing Page Teste
-          </a>
-          <span className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} · Feito para apresentar o melhor da sua marca.
-          </span>
-          <span className="hidden text-xs text-muted-foreground md:inline">{OFFER.creator}</span>
+            <a className="text-link" href="#valores">
+              Descubra o que nos move <ArrowDown size={15} />
+            </a>
+          </Reveal>
         </div>
+        <div className="manifesto-foot">
+          <span>SEJA FORTE, NO SEU TEMPO.</span>
+          <span>02 — 03</span>
+        </div>
+      </section>
+
+      <section id="valores" className="values-section">
+        <div className="values-head">
+          <Reveal>
+            <p className="section-overline">
+              <span className="overline-rule" /> UM CAMINHO, MUITAS FORMAS DE FORÇA
+            </p>
+            <h2>
+              O que move
+              <br />
+              <em>a gente.</em>
+            </h2>
+          </Reveal>
+          <Reveal className="values-intro">
+            <p>
+              Não existe fórmula pronta. Existe o seu caminho — feito de escolhas reais, no seu
+              próprio ritmo.
+            </p>
+            <span>
+              DESLIZE PARA SENTIR <ArrowDown size={14} />
+            </span>
+          </Reveal>
+        </div>
+        <div className="values-grid">
+          {VALUES.map((value, index) => (
+            <Reveal
+              key={value.number}
+              className={`value-card value-card-${index + 1}`}
+              style={{ "--card-index": index } as React.CSSProperties}
+            >
+              <div className="value-top">
+                <span>{value.number}</span>
+                <MoveUpRight size={18} />
+              </div>
+              <div className="value-symbol" aria-hidden="true">
+                <span>{index === 0 ? "✳" : index === 1 ? "∞" : "↗"}</span>
+              </div>
+              <h3>
+                {value.name}
+                <i>.</i>
+              </h3>
+              <p>{value.line}</p>
+            </Reveal>
+          ))}
+        </div>
+        <p className="values-footnote">
+          <span className="tiny-dot" /> SEM PRESSA. SEM COMPARAÇÃO. UM PASSO DE CADA VEZ.
+        </p>
+      </section>
+
+      <section id="proximo" className="closing-section">
+        <div className="closing-glow" aria-hidden="true" />
+        <Reveal className="closing-card">
+          <div className="closing-stamp">
+            <span>SF</span>
+            <span>
+              DESDE O<br />
+              PRÓXIMO PASSO
+            </span>
+          </div>
+          <p className="section-overline">03 — 03 &nbsp; / &nbsp; O PRÓXIMO CAPÍTULO</p>
+          <h2>
+            O seu próximo
+            <br />
+            <em>passo começa</em>
+            <br />
+            com você.
+          </h2>
+          <a className="primary-button closing-button" href="#inicio">
+            Comece por aqui <ArrowUpRight size={18} />
+          </a>
+          <span className="closing-note">NÃO PRECISA SER PERFEITO. SÓ PRECISA SER SEU.</span>
+        </Reveal>
+      </section>
+
+      <footer className="site-footer">
+        <a className="footer-brand" href="#inicio">
+          SEJA<span>FORTE</span>
+          <i>®</i>
+        </a>
+        <span className="footer-signoff">FORÇA PRA SEGUIR. CORAGEM PRA COMEÇAR.</span>
+        <a className="back-top" href="#inicio">
+          VOLTAR AO TOPO <ArrowUpRight size={14} />
+        </a>
+        <span className="copyright">© {new Date().getFullYear()} SEJA FORTE</span>
       </footer>
     </main>
   );
